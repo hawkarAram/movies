@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AnimeVerse - Watch Your World</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        verse: {
+                            red: '#DC2626',
+                            orange: '#EA580C',
+                            gold: '#F59E0B',
+                            dark: '#1F2937',
+                            light: '#F8FAFC'
+                        }
+                    },
+                    fontFamily: {
+                        'poppins': ['Poppins', 'sans-serif']
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'glow': 'glow 2s ease-in-out infinite alternate',
+                        'bounce-slow': 'bounce 3s infinite',
+                        'pulse-slow': 'pulse 3s infinite'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #000000 0%, #1a1a2e 50%, #16213e 100%);
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        @keyframes glow {
+            from { box-shadow: 0 0 20px #EA580C; }
+            to { box-shadow: 0 0 30px #DC2626, 0 0 40px #F59E0B; }
+        }
+
+        .glass-effect {
+            backdrop-filter: blur(16px);
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .anime-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .anime-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(220, 38, 38, 0.3);
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #DC2626, #EA580C, #F59E0B);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .language-switcher {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 12px;
+            border-radius: 12px;
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+    <!-- Language Switcher -->
+    <div class="language-switcher">
+        <button onclick="switchToEnglish()" class="px-4 py-2 text-sm bg-white/20 text-white rounded-lg mr-2 hover:bg-white/30 transition-all">🇺🇸 English</button>
+        <button onclick="switchToKurdish()" class="px-4 py-2 text-sm bg-white/10 hover:bg-white/20 text-white rounded-lg transition-all">🟡🔴🟢 کوردی</button>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="glass-effect sticky top-0 z-50 border-b border-white/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20">
+                <div class="flex items-center">
+                    <div class="flex items-center space-x-3">
+                        <!-- AnimeVerse Logo -->
+                        <div class="relative">
+                            <div class="w-12 h-12 bg-gradient-to-br from-verse-red to-verse-orange rounded-xl flex items-center justify-center animate-glow">
+                                <div class="w-8 h-8 bg-white rounded-lg flex items-center justify-center">
+                                    <span class="text-verse-red font-black text-lg">AV</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div>
+                            <h1 class="text-2xl font-black text-white">AnimeVerse</h1>
+                            <p class="text-xs text-white/70 font-medium">WATCH YOUR WORLD</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Desktop Navigation -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#" class="text-white hover:text-verse-orange font-semibold transition-colors duration-200 border-b-2 border-verse-orange">Home</a>
+                    <a href="#" class="text-white/80 hover:text-verse-orange font-semibold transition-colors duration-200">Anime Movies</a>
+                    <a href="#" class="text-white/80 hover:text-verse-orange font-semibold transition-colors duration-200">Manga</a>
+                    <button class="bg-gradient-to-r from-verse-red to-verse-orange hover:from-verse-orange hover:to-verse-gold text-white font-bold py-3 px-6 rounded-xl transition-all duration-300 transform hover:scale-105 shadow-lg">
+                        <i data-lucide="search" class="w-4 h-4 inline mr-2"></i>
+                        Search
+                    </button>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden flex items-center">
+                    <button class="text-white hover:text-verse-orange transition-colors">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-screen flex items-center justify-center overflow-hidden">
+        <!-- Animated Background -->
+        <div class="absolute inset-0 bg-gradient-to-br from-verse-red via-red-600 to-verse-orange"></div>
+        <div class="absolute inset-0 bg-black/20"></div>
+
+        <!-- Floating Elements -->
+        <div class="absolute top-20 left-10 w-20 h-20 bg-white/10 rounded-full animate-float"></div>
+        <div class="absolute top-40 right-20 w-16 h-16 bg-verse-orange/20 rounded-full animate-bounce-slow"></div>
+        <div class="absolute bottom-20 left-20 w-24 h-24 bg-white/5 rounded-full animate-pulse-slow"></div>
+        <div class="absolute bottom-40 right-10 w-12 h-12 bg-verse-gold/30 rounded-full animate-float" style="animation-delay: 2s;"></div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <!-- Anime Character Placeholder -->
+            <div class="mb-8 flex justify-center">
+                <div class="relative">
+                    <div class="w-32 h-32 md:w-48 md:h-48 bg-gradient-to-br from-verse-orange to-verse-red rounded-full flex items-center justify-center animate-float shadow-2xl">
+                        <div class="w-24 h-24 md:w-36 md:h-36 bg-white rounded-full flex items-center justify-center">
+                            <div class="text-4xl md:text-6xl">🔥</div>
+                        </div>
+                    </div>
+                    <div class="absolute -top-2 -right-2 w-8 h-8 bg-verse-gold rounded-full animate-bounce"></div>
+                </div>
+            </div>
+
+            <h1 class="text-5xl md:text-7xl lg:text-8xl font-black mb-6 text-white">
+                <span class="block">Welcome to</span>
+                <span class="block gradient-text bg-gradient-to-r from-white to-verse-orange bg-clip-text text-transparent">AnimeVerse</span>
+            </h1>
+
+            <p class="text-xl md:text-3xl font-bold text-white/90 mb-4">
+                🌟 WATCH YOUR WORLD 🌟
+            </p>
+
+            <p class="text-lg md:text-xl mb-12 max-w-4xl mx-auto text-white/80 leading-relaxed">
+                Dive into the ultimate anime and manga experience! Discover breathtaking stories,
+                meet unforgettable characters, and join millions of fans in the most immersive
+                anime universe ever created.
+            </p>
+
+            <div class="flex flex-col sm:flex-row gap-6 justify-center items-center">
+                <button class="group bg-white text-verse-red hover:bg-verse-red hover:text-white font-bold py-4 px-8 rounded-2xl transition-all duration-300 transform hover:scale-105 shadow-2xl min-w-[200px]">
+                    <i data-lucide="play-circle" class="w-5 h-5 inline mr-2 group-hover:animate-spin"></i>
+                    Watch Anime Movies
+                </button>
+                <button class="group glass-effect text-white hover:bg-white/20 font-bold py-4 px-8 rounded-2xl transition-all duration-300 transform hover:scale-105 shadow-2xl min-w-[200px]">
+                    <i data-lucide="book-open" class="w-5 h-5 inline mr-2 group-hover:animate-bounce"></i>
+                    Read Manga
+                </button>
+            </div>
+
+            <!-- Stats -->
+            <div class="mt-16 grid grid-cols-2 md:grid-cols-4 gap-8 max-w-4xl mx-auto">
+                <div class="glass-effect rounded-2xl p-6 text-center">
+                    <div class="text-3xl font-black text-white mb-2">1000+</div>
+                    <div class="text-white/70 font-medium">Anime Movies</div>
+                </div>
+                <div class="glass-effect rounded-2xl p-6 text-center">
+                    <div class="text-3xl font-black text-white mb-2">5000+</div>
+                    <div class="text-white/70 font-medium">Manga Series</div>
+                </div>
+                <div class="glass-effect rounded-2xl p-6 text-center">
+                    <div class="text-3xl font-black text-white mb-2">1M+</div>
+                    <div class="text-white/70 font-medium">Happy Fans</div>
+                </div>
+                <div class="glass-effect rounded-2xl p-6 text-center">
+                    <div class="text-3xl font-black text-white mb-2">24/7</div>
+                    <div class="text-white/70 font-medium">Streaming</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Movies Section -->
+    <section class="py-20 bg-gradient-to-br from-black via-gray-900 to-verse-dark relative overflow-hidden">
+        <!-- Background Pattern -->
+        <div class="absolute inset-0 opacity-5">
+            <div class="absolute top-10 left-10 w-32 h-32 bg-verse-red rounded-full"></div>
+            <div class="absolute bottom-10 right-10 w-24 h-24 bg-verse-orange rounded-full"></div>
+        </div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-black text-white mb-6">
+                    🎬 Featured <span class="gradient-text">Anime Movies</span>
+                </h2>
+                <p class="text-xl text-gray-300 max-w-3xl mx-auto leading-relaxed">
+                    Discover the most breathtaking and critically acclaimed anime movies that have captured hearts and minds worldwide.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Movie Card 1 -->
+                <div class="anime-card rounded-3xl overflow-hidden group">
+                    <div class="relative overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=400&h=600&fit=crop"
+                             alt="Your Name" class="w-full h-72 object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
+                        <div class="absolute top-4 right-4 bg-gradient-to-r from-verse-red to-verse-orange text-white px-3 py-2 rounded-full text-sm font-bold shadow-lg">
+                            ⭐ 8.2
+                        </div>
+                        <div class="absolute top-4 left-4 bg-verse-gold text-white px-3 py-1 rounded-full text-xs font-bold">
+                            🔥 TRENDING
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-2xl font-black text-gray-800 mb-3">Your Name</h3>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-verse-red font-bold text-lg">2016</span>
+                            <span class="bg-gray-100 text-gray-600 px-3 py-1 rounded-full text-sm font-medium">Romance • Drama</span>
+                        </div>
+                        <p class="text-gray-600 mb-6 leading-relaxed">Two teenagers share a profound, magical connection upon discovering they are swapping bodies in their dreams.</p>
+                        <button class="w-full bg-gradient-to-r from-verse-red to-verse-orange hover:from-verse-orange hover:to-verse-gold text-white font-bold py-3 px-6 rounded-xl transition-all duration-300 transform hover:scale-105 shadow-lg">
+                            <i data-lucide="play" class="w-4 h-4 inline mr-2"></i>
+                            Watch Now
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Movie Card 2 -->
+                <div class="anime-card rounded-3xl overflow-hidden group">
+                    <div class="relative overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=400&h=600&fit=crop"
+                             alt="Spirited Away" class="w-full h-72 object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
+                        <div class="absolute top-4 right-4 bg-gradient-to-r from-verse-red to-verse-orange text-white px-3 py-2 rounded-full text-sm font-bold shadow-lg">
+                            ⭐ 9.3
+                        </div>
+                        <div class="absolute top-4 left-4 bg-verse-gold text-white px-3 py-1 rounded-full text-xs font-bold">
+                            👑 MASTERPIECE
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-2xl font-black text-gray-800 mb-3">Spirited Away</h3>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-verse-red font-bold text-lg">2001</span>
+                            <span class="bg-gray-100 text-gray-600 px-3 py-1 rounded-full text-sm font-medium">Adventure • Family</span>
+                        </div>
+                        <p class="text-gray-600 mb-6 leading-relaxed">A young girl enters a magical world ruled by gods and witches where humans are transformed into beasts.</p>
+                        <button class="w-full bg-gradient-to-r from-verse-red to-verse-orange hover:from-verse-orange hover:to-verse-gold text-white font-bold py-3 px-6 rounded-xl transition-all duration-300 transform hover:scale-105 shadow-lg">
+                            <i data-lucide="play" class="w-4 h-4 inline mr-2"></i>
+                            Watch Now
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Movie Card 3 -->
+                <div class="anime-card rounded-3xl overflow-hidden group">
+                    <div class="relative overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=400&h=600&fit=crop"
+                             alt="Demon Slayer" class="w-full h-72 object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
+                        <div class="absolute top-4 right-4 bg-gradient-to-r from-verse-red to-verse-orange text-white px-3 py-2 rounded-full text-sm font-bold shadow-lg">
+                            ⭐ 8.7
+                        </div>
+                        <div class="absolute top-4 left-4 bg-verse-gold text-white px-3 py-1 rounded-full text-xs font-bold">
+                            ⚡ ACTION
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-2xl font-black text-gray-800 mb-3">Demon Slayer: Mugen Train</h3>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-verse-red font-bold text-lg">2020</span>
+                            <span class="bg-gray-100 text-gray-600 px-3 py-1 rounded-full text-sm font-medium">Action • Adventure</span>
+                        </div>
+                        <p class="text-gray-600 mb-6 leading-relaxed">Tanjiro and his friends board the mysterious Mugen Train to investigate supernatural disappearances.</p>
+                        <button class="w-full bg-gradient-to-r from-verse-red to-verse-orange hover:from-verse-orange hover:to-verse-gold text-white font-bold py-3 px-6 rounded-xl transition-all duration-300 transform hover:scale-105 shadow-lg">
+                            <i data-lucide="play" class="w-4 h-4 inline mr-2"></i>
+                            Watch Now
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center mt-16">
+                <button class="bg-gradient-to-r from-verse-red to-verse-orange hover:from-verse-orange hover:to-verse-gold text-white font-bold py-4 px-8 rounded-2xl transition-all duration-300 transform hover:scale-105 shadow-2xl inline-flex items-center space-x-3">
+                    <span class="text-lg">View All Movies</span>
+                    <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Manga Section -->
+    <section class="py-20 bg-gradient-to-br from-verse-dark via-black to-gray-900 relative overflow-hidden">
+        <!-- Background Elements -->
+        <div class="absolute inset-0 opacity-10">
+            <div class="absolute top-20 right-20 w-40 h-40 bg-verse-red rounded-full animate-pulse-slow"></div>
+            <div class="absolute bottom-20 left-20 w-32 h-32 bg-verse-orange rounded-full animate-float"></div>
+        </div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-black text-white mb-6">
+                    📚 Popular <span class="gradient-text">Manga Series</span>
+                </h2>
+                <p class="text-xl text-gray-300 max-w-3xl mx-auto leading-relaxed">
+                    Dive into captivating manga stories that have defined generations and continue to inspire millions of readers worldwide.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Manga Card 1 -->
+                <div class="anime-card rounded-2xl overflow-hidden group">
+                    <div class="relative overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1612198188060-c7c2a3b66eae?w=400&h=600&fit=crop"
+                             alt="One Piece" class="w-full h-56 object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
+                        <div class="absolute top-3 right-3 bg-gradient-to-r from-verse-red to-verse-orange text-white px-2 py-1 rounded-full text-xs font-bold">⭐ 9.1</div>
+                        <div class="absolute top-3 left-3 bg-verse-gold text-white px-2 py-1 rounded-full text-xs font-bold">📖 ONGOING</div>
+                    </div>
+                    <div class="p-5">
+                        <h3 class="text-xl font-black text-gray-800 mb-2">One Piece</h3>
+                        <p class="text-verse-red text-sm font-bold mb-3">Eiichiro Oda</p>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="bg-blue-100 text-blue-600 px-2 py-1 rounded-full text-xs font-medium">Adventure</span>
+                            <span class="text-gray-500 text-xs font-medium">1000+ ch.</span>
+                        </div>
+                        <p class="text-gray-600 text-sm mb-4 leading-relaxed">Follow Monkey D. Luffy's epic journey to become the Pirate King.</p>
+                        <button class="w-full bg-gradient-to-r from-verse-red to-verse-orange hover:from-verse-orange hover:to-verse-gold text-white font-bold py-2 px-4 rounded-xl transition-all duration-300 transform hover:scale-105 text-sm">
+                            <i data-lucide="book-open" class="w-3 h-3 inline mr-1"></i>
+                            Read Now
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Manga Card 2 -->
+                <div class="anime-card rounded-2xl overflow-hidden group">
+                    <div class="relative overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1612198188060-c7c2a3b66eae?w=400&h=600&fit=crop"
+                             alt="Attack on Titan" class="w-full h-56 object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
+                        <div class="absolute top-3 right-3 bg-gradient-to-r from-verse-red to-verse-orange text-white px-2 py-1 rounded-full text-xs font-bold">⭐ 9.0</div>
+                        <div class="absolute top-3 left-3 bg-blue-500 text-white px-2 py-1 rounded-full text-xs font-bold">✅ COMPLETED</div>
+                    </div>
+                    <div class="p-5">
+                        <h3 class="text-xl font-black text-gray-800 mb-2">Attack on Titan</h3>
+                        <p class="text-verse-red text-sm font-bold mb-3">Hajime Isayama</p>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="bg-red-100 text-red-600 px-2 py-1 rounded-full text-xs font-medium">Action</span>
+                            <span class="text-gray-500 text-xs font-medium">139 ch.</span>
+                        </div>
+                        <p class="text-gray-600 text-sm mb-4 leading-relaxed">Humanity fights for survival against giant humanoid Titans.</p>
+                        <button class="w-full bg-gradient-to-r from-verse-red to-verse-orange hover:from-verse-orange hover:to-verse-gold text-white font-bold py-2 px-4 rounded-xl transition-all duration-300 transform hover:scale-105 text-sm">
+                            <i data-lucide="book-open" class="w-3 h-3 inline mr-1"></i>
+                            Read Now
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Manga Card 3 -->
+                <div class="anime-card rounded-2xl overflow-hidden group">
+                    <div class="relative overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1612198188060-c7c2a3b66eae?w=400&h=600&fit=crop"
+                             alt="Demon Slayer" class="w-full h-56 object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
+                        <div class="absolute top-3 right-3 bg-gradient-to-r from-verse-red to-verse-orange text-white px-2 py-1 rounded-full text-xs font-bold">⭐ 8.8</div>
+                        <div class="absolute top-3 left-3 bg-blue-500 text-white px-2 py-1 rounded-full text-xs font-bold">✅ COMPLETED</div>
+                    </div>
+                    <div class="p-5">
+                        <h3 class="text-xl font-black text-gray-800 mb-2">Demon Slayer</h3>
+                        <p class="text-verse-red text-sm font-bold mb-3">Koyoharu Gotouge</p>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="bg-orange-100 text-orange-600 px-2 py-1 rounded-full text-xs font-medium">Action</span>
+                            <span class="text-gray-500 text-xs font-medium">205 ch.</span>
+                        </div>
+                        <p class="text-gray-600 text-sm mb-4 leading-relaxed">Tanjiro's quest to save his demon-turned sister.</p>
+                        <button class="w-full bg-gradient-to-r from-verse-red to-verse-orange hover:from-verse-orange hover:to-verse-gold text-white font-bold py-2 px-4 rounded-xl transition-all duration-300 transform hover:scale-105 text-sm">
+                            <i data-lucide="book-open" class="w-3 h-3 inline mr-1"></i>
+                            Read Now
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Manga Card 4 -->
+                <div class="anime-card rounded-2xl overflow-hidden group">
+                    <div class="relative overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1612198188060-c7c2a3b66eae?w=400&h=600&fit=crop"
+                             alt="My Hero Academia" class="w-full h-56 object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
+                        <div class="absolute top-3 right-3 bg-gradient-to-r from-verse-red to-verse-orange text-white px-2 py-1 rounded-full text-xs font-bold">⭐ 8.5</div>
+                        <div class="absolute top-3 left-3 bg-verse-gold text-white px-2 py-1 rounded-full text-xs font-bold">📖 ONGOING</div>
+                    </div>
+                    <div class="p-5">
+                        <h3 class="text-xl font-black text-gray-800 mb-2">My Hero Academia</h3>
+                        <p class="text-verse-red text-sm font-bold mb-3">Kohei Horikoshi</p>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="bg-purple-100 text-purple-600 px-2 py-1 rounded-full text-xs font-medium">Superhero</span>
+                            <span class="text-gray-500 text-xs font-medium">400+ ch.</span>
+                        </div>
+                        <p class="text-gray-600 text-sm mb-4 leading-relaxed">A quirkless boy dreams of becoming a hero.</p>
+                        <button class="w-full bg-gradient-to-r from-verse-red to-verse-orange hover:from-verse-orange hover:to-verse-gold text-white font-bold py-2 px-4 rounded-xl transition-all duration-300 transform hover:scale-105 text-sm">
+                            <i data-lucide="book-open" class="w-3 h-3 inline mr-1"></i>
+                            Read Now
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center mt-16">
+                <button class="bg-gradient-to-r from-verse-red to-verse-orange hover:from-verse-orange hover:to-verse-gold text-white font-bold py-4 px-8 rounded-2xl transition-all duration-300 transform hover:scale-105 shadow-2xl inline-flex items-center space-x-3">
+                    <span class="text-lg">Explore All Manga</span>
+                    <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gradient-to-br from-gray-900 via-verse-dark to-black text-white py-16 relative overflow-hidden">
+        <!-- Background Pattern -->
+        <div class="absolute inset-0 opacity-10">
+            <div class="absolute top-10 left-10 w-32 h-32 bg-verse-red rounded-full animate-pulse-slow"></div>
+            <div class="absolute bottom-10 right-10 w-24 h-24 bg-verse-orange rounded-full animate-float"></div>
+        </div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div class="col-span-1 md:col-span-2">
+                    <div class="flex items-center space-x-3 mb-6">
+                        <div class="w-12 h-12 bg-gradient-to-br from-verse-red to-verse-orange rounded-xl flex items-center justify-center">
+                            <div class="w-8 h-8 bg-white rounded-lg flex items-center justify-center">
+                                <span class="text-verse-red font-black text-lg">AV</span>
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-black text-white">AnimeVerse</h3>
+                            <p class="text-xs text-white/70 font-medium">WATCH YOUR WORLD</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-300 mb-6 max-w-md leading-relaxed">
+                        Your ultimate destination for anime movies and manga. Discover, explore, and immerse yourself in the wonderful world of Japanese animation and comics. Join millions of fans worldwide!
+                    </p>
+                    <div class="flex space-x-4">
+                        <button class="w-10 h-10 bg-verse-red/20 hover:bg-verse-red rounded-lg flex items-center justify-center transition-all duration-300 hover:scale-110">
+                            <i data-lucide="twitter" class="w-5 h-5"></i>
+                        </button>
+                        <button class="w-10 h-10 bg-verse-orange/20 hover:bg-verse-orange rounded-lg flex items-center justify-center transition-all duration-300 hover:scale-110">
+                            <i data-lucide="instagram" class="w-5 h-5"></i>
+                        </button>
+                        <button class="w-10 h-10 bg-blue-500/20 hover:bg-blue-500 rounded-lg flex items-center justify-center transition-all duration-300 hover:scale-110">
+                            <i data-lucide="facebook" class="w-5 h-5"></i>
+                        </button>
+                        <button class="w-10 h-10 bg-verse-gold/20 hover:bg-verse-gold rounded-lg flex items-center justify-center transition-all duration-300 hover:scale-110">
+                            <i data-lucide="youtube" class="w-5 h-5"></i>
+                        </button>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="text-xl font-black mb-6 gradient-text">Quick Links</h3>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-gray-300 hover:text-verse-orange transition-colors duration-200 flex items-center"><i data-lucide="home" class="w-4 h-4 mr-2"></i>Home</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-verse-orange transition-colors duration-200 flex items-center"><i data-lucide="play-circle" class="w-4 h-4 mr-2"></i>Anime Movies</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-verse-orange transition-colors duration-200 flex items-center"><i data-lucide="book-open" class="w-4 h-4 mr-2"></i>Manga</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-verse-orange transition-colors duration-200 flex items-center"><i data-lucide="star" class="w-4 h-4 mr-2"></i>Top Rated</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-xl font-black mb-6 gradient-text">Categories</h3>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-gray-300 hover:text-verse-orange transition-colors duration-200 flex items-center"><i data-lucide="zap" class="w-4 h-4 mr-2"></i>Action</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-verse-orange transition-colors duration-200 flex items-center"><i data-lucide="heart" class="w-4 h-4 mr-2"></i>Romance</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-verse-orange transition-colors duration-200 flex items-center"><i data-lucide="compass" class="w-4 h-4 mr-2"></i>Adventure</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-verse-orange transition-colors duration-200 flex items-center"><i data-lucide="smile" class="w-4 h-4 mr-2"></i>Comedy</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-700/50 mt-12 pt-8 text-center">
+                <p class="text-gray-300 text-lg">© 2024 <span class="gradient-text font-bold">AnimeVerse</span>. All rights reserved. Made with ❤️ for anime fans worldwide.</p>
+                <p class="text-gray-500 text-sm mt-2">🌟 Watch Your World • Discover Your Story 🌟</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+
+        function switchToEnglish() {
+            // Already on English version
+            alert('You are already viewing the English version!');
+        }
+
+        function switchToKurdish() {
+            window.location.href = 'demo-kurdish.html';
+        }
+    </script>
+</body>
+</html>
